@@ -96,7 +96,7 @@ jobs:
           - ruby: 2.6
             env:
               AR_VERSION: 5.2
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     env:
       AR_VERSION: ${{ matrix.env.AR_VERSION }}
       DB_DATABASE: activerecord_import_test
@@ -142,13 +142,14 @@ jobs:
           bundle exec rake test:spatialite
           bundle exec rake test:sqlite3
       - name: Run trilogy tests
-        if: ${{ matrix.env.AR_VERSION >= '7.0' && !startsWith(matrix.ruby, 'jruby') }}
+        if: ${{ matrix.env.AR_VERSION >= '7.0' && !startsWith(matrix.ruby, 
+          'jruby') }}
         run: |
           bundle exec rake test:trilogy
           bundle exec rake test:janus_trilogy
 
   lint:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     env:
       AR_VERSION: '7.0'
     steps:
